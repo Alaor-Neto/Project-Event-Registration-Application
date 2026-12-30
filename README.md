@@ -9,9 +9,8 @@ Aplicação simples para registo num único evento (*Workshop de Desenvolvimento
 | Alaor Neto | 30014580 |
 | Sérgio Jorge | 30014515 |
 
-- **Aplicação online:** <https://ENDERECO-DO-SERVICO.onrender.com> (ver [Publicação online](#publicação-online-render--supabase)) <!-- atualizar -->
+- **Aplicação online:** <https://project-event-registration-application.onrender.com/>
 - **Relatório final (PDF):** [docs/relatorio.pdf](docs/relatorio.pdf)
-- **Versão submetida:** tag `vX.Y` (commit `XXXXXXX`) <!-- atualizar antes de submeter -->
 
 ## Tecnologias
 
