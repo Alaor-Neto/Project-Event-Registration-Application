@@ -21,7 +21,7 @@ function validarRegisto(corpo = {}) {
 
   if (!email) erros.email = 'O email é obrigatório.';
   else if (email.length > 254 || !EMAIL_RE.test(email)) {
-    erros.email = 'Introduza um email válido (ex.: nome@exemplo.com).';
+    erros.email = 'Introduz um email válido (ex.: nome@exemplo.com).';
   }
 
   return { valores: { nome, email }, erros };

@@ -1,4 +1,4 @@
-# Registo de Evento (Node.js + Express + SQLite)
+# Registo de Evento (Node.js + Express + Supabase)
 
 Aplicação simples para registo num único evento (*Workshop de Desenvolvimento Web 2027*), com área de organizador protegida por login.
 
@@ -11,6 +11,15 @@ Aplicação simples para registo num único evento (*Workshop de Desenvolvimento
 
 - **Aplicação online:** <https://project-event-registration-application.onrender.com/>
 - **Relatório final (PDF):** [docs/relatorio.pdf](docs/relatorio.pdf)
+- **Versão submetida:** tag `v1.0`
+
+## Funcionalidades
+
+- Página do evento com nome, descrição, data e local
+- Registo com nome e email, validado no navegador e no servidor
+- Confirmação do registo e bloqueio de emails repetidos (nomes iguais são permitidos)
+- Área do organizador com login, tabela de registos e total
+- Registos guardados de forma permanente (Supabase online, SQLite em local)
 
 ## Tecnologias
 
@@ -36,13 +45,20 @@ public/js/           JavaScript do navegador
 tests/               testes (`npm test`)
 ```
 
-## Configuração
+## Instalação
+
+```bash
+git clone https://github.com/Alaor-Neto/Project-Event-Registration-Application.git
+cd Project-Event-Registration-Application
+```
 
 Requer **Node.js 20.12 ou superior** (recomendado: 22 LTS). Instalar as dependências:
 
 ```bash
 npm install
 ```
+
+## Configuração
 
 A aplicação lê a configuração de variáveis de ambiente. Crie o ficheiro `.env` a partir do exemplo:
 
@@ -67,7 +83,7 @@ O ficheiro `.env` está no `.gitignore` e não deve ser enviado para o GitHub.
 
 ## Conta de teste do organizador
 
-Existe **uma conta de organizador**, definida pelo `.env` (não há registo de novos organizadores). Conta de teste fictícia, só para uso local:
+Existe **uma conta de organizador**, definida pelo `.env` (não há registo de novos organizadores). As credenciais da versão online não estão no repositório. Conta de teste fictícia, para uso local:
 
 | Campo | Valor |
 |-------|-------|
@@ -133,7 +149,7 @@ Arquitetura: **browser → Render (Node/Express, Docker) → Supabase (Postgres)
 
 1. **Supabase:** criar um projeto (região na Europa) e guardar a password da base de dados. Em *Connect*, copiar a ligação **Session pooler** (host `...pooler.supabase.com`, utilizador `postgres.<ref-do-projeto>`); **não** usar *Direct connection* (só IPv6, o Render não a alcança). Substituir `[YOUR-PASSWORD]` pela password **sem os parênteses**; de preferência uma password só com letras e números (se tiver caracteres especiais, têm de ir codificados no URL). A tabela é criada automaticamente no primeiro arranque.
 2. **Render:** *New → Web Service*, ligar ao repositório do GitHub (deteta o `Dockerfile`), instância **Free**, e em *Environment* definir `ORGANIZER_EMAIL`, `ORGANIZER_PASSWORD` (forte), `SECRET_KEY` e `DATABASE_URL`. Em *Health Check Path* indicar `/saude`. Cada `git push` faz novo deploy.
-3. **UptimeRobot (opcional):** monitor HTTP em `https://<serviço>.onrender.com/saude` a cada 5 minutos. O serviço gratuito do Render suspende-se após 15 minutos sem pedidos e demora cerca de 1 minuto a acordar.
+3. **UptimeRobot (opcional):** monitor HTTP em `https://project-event-registration-application.onrender.com/saude` a cada 10 minutos. O serviço gratuito do Render suspende-se após 15 minutos sem pedidos e demora cerca de 1 minuto a acordar.
 
 Notas:
 - Nunca colocar `DATABASE_URL` nem passwords no GitHub; usar só dados fictícios.

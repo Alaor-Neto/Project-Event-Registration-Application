@@ -8,7 +8,7 @@
     <div class="col-12">
       <div class="form-floating mb-3">
         <input type="text" class="form-control <%= erros.nome ? 'is-invalid' : '' %>" name="nome" id="nome"
-               placeholder="Nome" value="<%= valores.nome || '' %>" maxlength="100" required>
+               placeholder="Nome" value="<%= valores.nome || '' %>" maxlength="100" autocomplete="name" required>
         <label for="nome" class="form-label">Nome</label>
         <div class="invalid-feedback" id="erro-nome"><%= erros.nome || '' %></div>
       </div>
@@ -16,14 +16,14 @@
     <div class="col-12">
       <div class="form-floating mb-3">
         <input type="email" class="form-control <%= erros.email ? 'is-invalid' : '' %>" name="email" id="email"
-               placeholder="nome@exemplo.com" value="<%= valores.email || '' %>" maxlength="254" required>
+               placeholder="nome@exemplo.com" value="<%= valores.email || '' %>" maxlength="254" autocomplete="email" required>
         <label for="email" class="form-label">Email</label>
         <div class="invalid-feedback" id="erro-email"><%= erros.email || '' %></div>
       </div>
     </div>
     <div class="col-12">
       <div class="d-grid">
-        <button class="btn bsb-btn-2xl btn-primary" type="submit">Confirmar registo</button>
+        <button class="btn bsb-btn-2xl btn-primary" type="submit" id="enviar">Confirmar registo</button>
       </div>
     </div>
   </div>

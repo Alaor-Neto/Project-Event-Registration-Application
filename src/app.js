@@ -23,6 +23,7 @@ function criarApp(config, bd) {
 
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 1); // atrás do proxy do Render: reconhece os pedidos HTTPS
   app.set('view engine', 'ejs');
   app.set('views', path.join(RAIZ, 'views'));
   app.locals.evento = EVENTO;
@@ -47,6 +48,10 @@ function criarApp(config, bd) {
       sameSite: 'lax',
     })
   );
+  app.use((req, res, next) => {
+    req.sessionOptions.secure = req.secure; // em HTTPS o cookie só é enviado por HTTPS
+    next();
+  });
 
   /** Só deixa passar o organizador com sessão válida (e com atividade nos últimos 30 minutos). */
   function soOrganizador(req, res, next) {
